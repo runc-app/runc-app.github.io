@@ -2,7 +2,7 @@
 <html lang="ko">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/png" href="/runc-icon.png" />
+    <link rel="icon" type="image/png" href="/favicon-64.png" />
     <meta
       name="viewport"
       content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"
@@ -20,23 +20,165 @@
       content="black-translucent"
     />
     <meta name="apple-mobile-web-app-title" content="RUNC" />
-    <link rel="apple-touch-icon" href="/runc-icon.png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <title>RUNC - Running Crew App</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <!-- 본문 폰트(DESIGN.md: Pretendard). 화면에 쓰인 글자만 내려받는 dynamic subset -->
+    <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css"
+    />
     <link
       href="https://fonts.googleapis.com/css2?family=Oswald:wght@200..700&family=Space+Grotesk:wght@300..700&display=swap"
       rel="stylesheet"
     />
-    <script type="module" crossorigin src="/assets/index-DPKLxqPx.js"></script>
+    <!--
+      진입 스플래시: JS 번들보다 먼저 그려지도록 HTML/CSS만으로 구성한다.
+      아이콘은 별도 요청 없이 즉시 보이도록 184px WebP를 인라인한다.
+      해제는 src/lib/splash.ts가 초기 로딩(LoadingScreen)이 모두 끝난 뒤 처리한다.
+    -->
+    <style>
+      html,
+      body {
+        background: #111111;
+      }
+      #app-splash {
+        position: fixed;
+        inset: 0;
+        z-index: 9999;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: #111111;
+        transition: opacity 0.32s ease-out 0.06s;
+      }
+      #app-splash .s-icon-wrap {
+        position: relative;
+        width: 92px;
+        height: 92px;
+      }
+      #app-splash .s-glow {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        width: 200px;
+        height: 200px;
+        margin: -100px 0 0 -100px;
+        border-radius: 50%;
+        background: radial-gradient(
+          circle,
+          rgba(204, 255, 0, 0.28),
+          transparent 65%
+        );
+        opacity: 0.45;
+        pointer-events: none;
+        animation: s-glow 0.9s ease-out backwards;
+      }
+      #app-splash .s-icon {
+        position: relative;
+        display: block;
+        width: 92px;
+        height: 92px;
+        border-radius: 21px;
+        animation: s-in 0.56s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+        transition:
+          transform 0.28s cubic-bezier(0.7, 0, 0.84, 0),
+          opacity 0.28s cubic-bezier(0.7, 0, 0.84, 0);
+      }
+      #app-splash .s-track {
+        position: absolute;
+        top: calc(100% + 22px);
+        left: 50%;
+        width: 64px;
+        height: 2px;
+        margin-left: -32px;
+        overflow: hidden;
+        background: rgba(255, 255, 255, 0.1);
+        opacity: 0;
+        animation: s-fade 0.2s ease 0.7s forwards;
+      }
+      #app-splash .s-track::after {
+        content: '';
+        position: absolute;
+        inset: 0 auto 0 0;
+        width: 40%;
+        background: #ccff00;
+        animation: s-sweep 1s cubic-bezier(0.45, 0, 0.55, 1) infinite;
+      }
+      #app-splash.is-exiting {
+        opacity: 0;
+        pointer-events: none;
+      }
+      #app-splash.is-exiting .s-icon {
+        transform: scale(1.08);
+        opacity: 0;
+      }
+      @keyframes s-in {
+        from {
+          transform: scale(0.9);
+          opacity: 0;
+          filter: blur(10px);
+        }
+      }
+      @keyframes s-glow {
+        from {
+          opacity: 0;
+          transform: scale(0.6);
+        }
+        55% {
+          opacity: 0.9;
+          transform: scale(1.05);
+        }
+      }
+      @keyframes s-fade {
+        to {
+          opacity: 1;
+        }
+      }
+      @keyframes s-sweep {
+        from {
+          transform: translateX(-100%);
+        }
+        to {
+          transform: translateX(250%);
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        #app-splash .s-glow,
+        #app-splash .s-icon,
+        #app-splash .s-track::after {
+          animation: none;
+        }
+        #app-splash .s-icon {
+          transition: none;
+        }
+        #app-splash.is-exiting .s-icon {
+          transform: none;
+        }
+      }
+    </style>
+    <script type="module" crossorigin src="/assets/index-Cvx6bfWK.js"></script>
     <link rel="modulepreload" crossorigin href="/assets/vendor-react-ChcHQzVM.js">
     <link rel="modulepreload" crossorigin href="/assets/vendor-query-TeXLlnud.js">
-    <link rel="modulepreload" crossorigin href="/assets/vendor-ui-Bhf35bAX.js">
+    <link rel="modulepreload" crossorigin href="/assets/vendor-ui-DukyavQ-.js">
     <link rel="modulepreload" crossorigin href="/assets/vendor-supabase-CFO1_xME.js">
     <link rel="modulepreload" crossorigin href="/assets/vendor-motion-CccGSuGM.js">
-    <link rel="stylesheet" crossorigin href="/assets/index-CwbrUWno.css">
+    <link rel="stylesheet" crossorigin href="/assets/index-Cvw_866T.css">
   <link rel="manifest" href="/manifest.webmanifest"><script id="vite-plugin-pwa:register-sw" src="/registerSW.js"></script></head>
   <body class="bg-sporty-bg text-white font-sans antialiased">
     <div id="root"></div>
+    <div id="app-splash" aria-hidden="true">
+      <div class="s-icon-wrap">
+        <div class="s-glow"></div>
+        <img
+          class="s-icon"
+          alt=""
+          src="data:image/webp;base64,UklGRn4QAABXRUJQVlA4IHIQAACQSACdASq4ALgAPlEmj0WjoiETCq04OAUEpu3V3h8Ped8V99vVno3HM3+s/Mb+l/AT1R+YJ+l3+H/rHrAeuH9dPUB/Gv6v/1P7p7tP929U/oAfyT+19YZ6AH7Y+q3/rP2e+CX9m/+r/qf3/+hH9e/v/2Ttn/9c8PfJt589s9A76A/kP7p40/4geh/AC/GP5B/lPy6/pvJ0az5gXuF9X/1n2+c4fiAfq7/0PXvvb/ufqAfoP/g+mt/3/5P8sPah+d/5P/1f534Cf5d/af+b/gOzh+5nso/t7//yYNe+3VxXYti77MkZRV2/gCvrTHrbltD/xHvIpSiMCwpRFDx8lTW/tXtv9eyDSfN3bkWMDM8vWJJ0L6hbsH7GlGMgPaEL5fT/CoQqr2sUntugzZWdycd6gxZrc2Au2IHWi5GUBrSpgNInQYAsA+Mek2zBJ9ZdXrk+A9G72jzyKaHZkEqJIENTnqMPETTVgA/bown0EkRq0kaysLOUOXRHIcqyBS/KRBRIf14tPlBO/qTXbs6Z30Wjl21jalSD9Fyk1WJBnm2aWUX5ulBN8r1NkHv4iL0Zoz8S8h8MWwu4lpEZfubu3dCGpP4nTtmySkfx9P3lPz16hVxjwic9GtqbUzTrEkNuniMGIQWnWaKCuvxutF79UC5Hrueho1+7e+DiIhRpOf7FwpIooW6hlIx4eBi3zGaFR15JKBZkENmkoqvA113rQbb9ColXABdQEfu2qJcH6+EhhDj/vGI6DW0GcYCxP+RDJWDpBFMwyiTP6o9/JboAAP7/tpfpOytSUuIvSdEo65KyZnEgbjpF/4DIsYqhZirrq/Mx7xzkd3Kn5B7DjHzASGq/l45O9nhw/FQc2tCFGEBuRRlcURpQtPr6Akhu18xp20P06Jgw7m9i9BIBB6PDGIqxRD80wEyX7j6TPaSIODB2NlAbdYqsmpgs2hb+KrJfqJBZKSO/j6kz44RFcND7WV1W4Z+uZV1NeHEVzYdUcYs4BhB8OpzKGpu4N8jcbzGX/zIvXKJNDmUb91R/Cxw5Wm4gZNrgt37KTumvvYo0DmoikPlWayb27D+shZQ/xMxhMr4futayOtSseDW0j9QYnTfdN8ActHpM+7QqVPoFGUXxtuc61eA7xyV5NV7RaQWn1vkSsU5geOxRh/lmiqMiWYjjphZLqf92A7D3IwlekB7Eu0Ur4Z2mLDWjElDBwf3OWFgAKv+VdZ2TrM4Pb8klAKcggtaBRyJxIVWKhT85VGA6Hl3+vg7O9HvZNb5CBwSvpZV5+pm9QqLDiAkdAi5yH0Nh1T8U02/ovw5v0LAgODNDjy7WdX/XO1MAz11DaXvtjkE1Ia3U6em/LJf7KYbJokJIGSmM3LbthdF5260650kGRW48GTIjGn84YJ9icRqs0DNrDgkia6pOCKgZdt1SaQSQTDze0ro0zl7WF9XuTX1C1Dz61+dKhCLthmQqp/hV9L4RmNf4WlajqdeQnEgV7VQlCqKwFaoLp7dBlTr3azNBTVNz3YZFIYOL+bveoJO5d/+feGC5C8ozCInks+T4rogU//sNaZ2cYaj+eer2XLLFzN7LjOMa5uJ7Mx3lUmZt3XrmDar6QAe+dlzC6fKWTEsViOYzEO1pTbP+GbXT+VJkPDbvPToPPG+Y0ZD8LujhpYCPpTgR5QDa7KiGjM5gNx5JkAeo5i/kzDedXF8Kf+Udxpn5EqqZt6AEqUtQCxmMRx9LddPsx22l+hzYZp5xzY5K4/L4PGwYU3sWxeRKnRoS+J/0t0z1L3FPudD8cHyw7ycMuOhGrdWpvqZ0Mjc1GD6qsFlmMLXzcFeE99E0eZVGqqO3gB4AsNjv15Xz7P5ghDmj6hXTdYX+gLdLRV+ObzpScadIImFduFRqUtP9FW6Cd3XfITNg564goKqKawRDgxKnMEP2Y9W6vmPf/Prvv/5+Ne00FBoKHunrkvIWWaITUEMgoJZzEeRFoCuGsDBH2lyfdv5cOXgNAt/kVIIkXzHd+1AGRCItrEP1iYgTyH/zSRlPYpAroipEw2gvwBmfvqkoqRg4bsEld7wm2kdeXmX2VKr8R91rmOdNrXzja3kSKhW2scxaj5rPsgOAhw3xCVco1uf88gZRL1pPMJONqXATgTuq+fk0A6D/Mf/ehfj0xNvChczE01xf4Y/9WOLeroF9bfn9u9boqo+iZlDAnUju/zhw0P2KNUgNB0e9fK16JR8bq97s6haVRMXkXmZdwtObXQqgwso5Hv5pxgvsJCufhHGCXatUr+5C2dJ1s5DbUnty5po3XLTdQCiU9yUsZlSTDxaCahksLHxI0J3l7hdJPgAHc4ftUjcdF0P450Tv17i5p7NfW5Z64fj+3hxQeZZq52UCweOOn2QV1S+sZVcF34xbMg6i9QSvzq2dgyCn4UQf1xrn797JrbrXzAu8mXvzRwEH9fHzvMWgHwRbbOOCRhP56Xn/uGPaJDhU0X65TPic1cSlbxjDUceu8qQVoxawnqH3+L+mopdh7BNdYRUUDy6oe7kRRbhv3yArkdydQoHRraFZ0g9khXV+SVZQCuEbm2q3OtkfQCE2Kyj6SpgM4yE6Txp4wW3gLBXrB8x5LkFKa23DVRb4WnDhkGOOnFZbk3FgS6Pn1yVbL4JP6yoQOVBDvblFdmV3TslwiuPCaj91oWwjTmqCEAL++Xnfs/XZaxH6kRLqWAQgJPmbrN4adN/b+BWhELaAh9ZNnv9cA8W4ex4cMw+0gv7j4JNUnqtYbLFcaYN2tgaxKrvYQCUVd44IAEFYXtN76KiG9kV7e+J/7ykWUWnzRw2UnPgnwm/s2T6k7G5c5mNgmS6fto+fKP+bxKYx6BrG3/tDYmx0z5KFv/Stvme8Bhdn/ZnhMJthI9IOCD1ceO4HnuRbs/G+H91pqYwGfJTlRwI5qbmklhSWj9sd08ySsBcvFRn47XI+wfEqySqsDN4AIkueL2wen5+Nawwmg6OhxjHnMiC3uQjpf33xHCJlecNH3MYKwyToGzQWDRs9Olxw7X2dFbpTB86BGfCb/uQ/zwQVyjnfi5NEbsKPsl3lsl/9lJS+gcE61n9RqCuBIjBQbM6ueMOBeQ03aa03BoEjDD8sOZO/yJu2QRjLoYR+ksoyWkP4NBS7/7R6UFwrol01S8i/c32SX0zMgTM7Y6pZfAfZvuDkUKRV5LKlatkWnuBglKOppqqtwwHWv61lp2uXU1xI8w5vk52Jr5NUKtSZf4PFxWH4Qk1n+JHwGoi/a9xHThFk+nDzbK8RsqVEAdyk3a46ACJiTgz7Ax9YCHPtC1ubEDF2RfVRXh1LCyTkpVwtevTHE+8gP4i5v0m8Rc+/4Ds1/pNpkAEideuryjIglN/pzVEwyaKNhsI7U7muW15fBJQyMLxlnMzsnI7fbaYjf3iXAHVUw1zhvQKl9j6BAxGkU6p9aoryhn7N7i2+bY9rwpK7jca6YMI7BBWEYqjA/Peibr6G9LBwGW6FfSjVyCFcsl6y9VhXY1/JQJmg7CLakVuaPpLbNOhIKEO2mruV7TQGg1IivAiWzLuImzU4SmuA0lX4t8MF1uPBb1K53iHe3wSM36AHhdjyBb9q5iX/l4z9M98bLbe6PjTzHVOx85NmUG23gmKAx/tucYhAV/TXXqNfXLTSZ+v27dQFQiv4dp9vt7vR/ElatF+Pa57iDeHq/md54YDIu6VAAM65boPhevzlfck2OOnwD7Q00qtsJwHaDBcUWxVorxhKAQiPphKLx7/CJ/wp12vn7WCCQNQNzup98LK7oI3QHcbGHyEStyJBXpSYULhIuQPCNXWddnsPJyTcSt05DGL6XhzJhAj37jrZgSG876H5INOCjv74LJH21X5DdKiiWgctjM5NaefLLs9VivocfSjXm5vUwO4fBJL/CsZKSb6l3ax7RJ+NoiZiiaElfc0sSgMWmA9sfYc53I8UOas22lS5w7XSpipF9YLDp5y34gI5KRisNc5fc985pAg3F6N29HTZSj9b0NnSMCB4Wkr1c0TW/2SD7jTz5n14rxeiq3e7Z2pAfLfPtmrCmk82OGKCLbOCrUJeXDxTkZLI8xpYW6lDxG+0j8JNEyefR+YyRVTV8anM8AKqgTYvLrcPsw/Ph6YJCNuDGnUnsNVVoGeFt++QBJ/qlfwOYRKv1ArCOuivGXLeIBvjJBf4IhvspfNGOcaqIPJVWtdHeXbdToTYhCTTZ+wZrADt3YhlrHUaZuu0Gl8UfiAaZXCfkYy5eGIlK9uwTywjlZPX79R0MOo5wkQKxw5D81g7rR1QYVfWAJ5Q/Jon/4+tT1d0vxUZAEVl8JsWxsCe0GIyQaLykmeebpBdhmy/oP/v5FC74cVQHl87EZ9EFrg4QyczgeITvR5ROzg9In/QYDEdTGuvQqIWLf9Y/MlbMXWVoVoH4wtEjnCHWLBQMgdknM9Zx+rvykENg4cZkAxwwGqVRgekFS6ztDr6Hk5bvVBM2hozOVuixnrgQrydONSQSZn8a8buZtuXJbkjjkRFZlLLmHetnd0hyxz42xYLHI1xohJMLFujZYlsEV0q0yzsonMKVRdc3+vHN0cUO6JPrLysF7UsZMuB4MXkER5nztuJz4dzqOtvjdx836sh7p7fRPaTYaKczgeq+49MT/bqW7QvoTazc5SQ2BA9xkKMTYcn8ENWvM4Xz6AQumMa0kG0UwNEknVqziDfgHV7AEkj+jxnx/bo4EuqmfxmVPyVjVpAN2d7eYOhjpM8uvqKBAfjOraITlRxUKQIQUy0gQGh37Ogw4p3cbWcQ9YXOkW9/wztYP9D3MHzmpqSkJ1z6tPn2b7ZKftYRbqPD0ULYzs/52yy9i0Tgq3HEMB6cG/MViE/IbkIJt2dcuhQRBpdy70LKVRTnrfFf8cZeZx9myfCOuDClaNz1OFjvvncXC0Gujs+D1ModQtR0cfLqtkiiDjSpDatDWg4ESxguMZfu0ePzMgRmzUxMa+SiIOdnYFNrx9BcUqPNULICR+jXnUgQYZ+6EQct2vf3gh6xilhMrZsDlWgoFZpCI/FyhWxrgovzNin9hQQTXbm3pjCVwinik7Wd2vVoLgqbXqr2IANn/4ST3dVu11MvL+hLPQ4lkQAvvA2q+iQmYKoZKTBpgR1kbNiSPPurWzDNyw66e7yABTWIVPeccXKSCxghMG6h74kUeUNySo9RHUxZma0A7Ew+aZz4hf4hTZBrOguetpiLoOuX8JzPy1xOMM+K6xi2uHhagzU2cZUK4BC+NkA1PEdHmQ0f1kOhz5MO/bN62/smYqMn3XUskjv/npbmqj/8/2JPtiTbHW7ciLyCbNODHg0wTdvXs67Va0GPlbkC4gHG9EKpSO+zgPPELGPIIAg/xzamowfNC9dh+4MyzxcpDX+/QAhQ5OuE801dh4gUUPcpixh2Npsyt4mVjcScB5Lpv4OmInRuAjkMcvSVVgUcZlz1pyMFx2eyazOfC6gLWA7UaX0TvTBRBhzHDvZt66sptwgvlZe1DvPKG72rt9EDCDSJ5MUX4ou6ZOvW7knh/nvYJRWmecTCXHrFOMKbxGyddlt3gQ9tNYLZ0ADIbtrxnXpjc+Ts4zyVIU9l6Sx6m9NlJWICAMFbgxXQAAA"
+        />
+        <div class="s-track"></div>
+      </div>
+    </div>
   </body>
 </html>

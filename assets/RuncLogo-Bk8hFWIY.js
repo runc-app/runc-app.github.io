@@ -1,0 +1,1 @@
+import{j as o}from"./vendor-query-TeXLlnud.js";function n({size:r=40}){return o.jsx("div",{className:"overflow-hidden flex-shrink-0 border border-zinc-700",style:{width:r,height:r,borderRadius:r*.22},children:o.jsx("img",{src:"/icon-192.png",srcSet:"/icon-192.png 192w, /icon-512.png 512w",sizes:`${r}px`,alt:"RUNC",className:"w-full h-full object-cover"})})}export{n as R};
