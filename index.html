@@ -27,6 +27,8 @@
       보내므로, 카카오톡이 이 태그를 읽어 붙이는 미리보기가 사실상 초대 카드다.
       초대 링크는 해시 라우트(/#/invite/...)라 모든 링크가 이 공통 정보를 쓴다.
       이미지는 절대 주소여야 한다. 바꾼 뒤엔 카카오 공유 디버거에서 캐시를 지울 것.
+      og:url은 넣지 않는다. 카카오는 미리보기 카드의 연결 주소로 og:url을 써서,
+      홈 주소로 고정하면 초대 코드 없는 링크가 하나 더 생긴다(2026-12-03 실제 발생).
     -->
     <meta
       name="description"
@@ -34,7 +36,6 @@
     />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="RUNC" />
-    <meta property="og:url" content="https://runc-app.github.io/" />
     <meta property="og:title" content="RUNC - 러닝 크루와 함께 달리기" />
     <meta
       property="og:description"
@@ -189,7 +190,7 @@
         }
       }
     </style>
-    <script type="module" crossorigin src="/assets/index-acasbi36.js"></script>
+    <script type="module" crossorigin src="/assets/index-CgoB9gy-.js"></script>
     <link rel="modulepreload" crossorigin href="/assets/vendor-react-ChcHQzVM.js">
     <link rel="modulepreload" crossorigin href="/assets/vendor-query-TeXLlnud.js">
     <link rel="modulepreload" crossorigin href="/assets/vendor-ui-BO1k2f0Y.js">
